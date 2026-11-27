@@ -24,23 +24,25 @@
   </figure>
   <section class="research-statement-block" aria-labelledby="vision-title">
     <h2 id="vision-title">Vision</h2>
-    <p class="statement-line">Make AI experimentation faster and more accessible, without requiring ever-larger computing resources.</p>
-    <p>I want progress in AI to be constrained more by ideas than by the time and infrastructure required to test them.</p>
+    <p class="statement-line">Enable AI researchers to explore and validate more ideas with the same computing resources and time.</p>
+    <p>I aim to achieve this by reducing computation stalls caused by GPU communication in distributed training, ultimately shortening end-to-end training time.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="problem-title">
     <h2 id="problem-title">Problem</h2>
-    <p class="statement-line">Distributed AI training generates uneven, bursty communication that can leave network capacity poorly utilized.</p>
-    <p>In workloads such as mixture-of-experts (MoE), collective operations and compute phases interact across ranks. Network-level traffic measurements alone do not fully explain how these execution patterns translate into bursts, gaps, and contention.</p>
+    <p class="statement-line">Faster communication does not necessarily mean faster training.</p>
+    <p>Some communication delays can be hidden by independent computation, while others directly stall subsequent operations. In MoE training, for example, All-to-All exchanges can stall subsequent computation, whereas gradient synchronization can overlap with the backward pass.</p>
+    <p>When multiple transfers compete for limited network resources, accelerating one may come at the expense of another that matters more to training progress. Yet observable network traffic does not explicitly reveal the role each transfer plays in application execution.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="mission-title">
-    <h2 id="mission-title">Mission</h2>
-    <p class="statement-line">Understand communication demand at its source, then use that understanding to make better network-control decisions.</p>
-    <p>My research direction is to connect AI workload execution with observed network behavior and, ultimately, design proactive routing, load-balancing, and scheduling mechanisms that reduce communication bottlenecks and training job completion time.</p>
+    <h2 id="mission-title">Research Question &amp; Mission</h2>
+    <p class="statement-line">What does the network need to know about application execution to make better routing and scheduling decisions?</p>
+    <p>I view network traffic as a window into application execution. I seek to identify which application-level information matters for network control and how much of it can be inferred from observable traffic. By combining this information with network state, I aim to design routing and scheduling systems that accelerate training, not just communication.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="focus-title">
     <h2 id="focus-title">Current Research Focus</h2>
-    <p class="statement-line">MoE execution, collective timing, and observed NIC traffic.</p>
-    <p>Currently, I instrument DeepSpeed MoE operations and align execution traces with NIC measurements. I am characterizing cross-rank collective entry/exit timing skew and traffic gaps across MoE configurations and repeated workload runs. This measurement work is a foundation for future workload-aware network control.</p>
+    <p class="statement-line">Understanding how application execution manifests in network traffic.</p>
+    <p>As a first step, I investigate how MoE execution shapes observable network traffic. By aligning DeepSpeed operation traces with NIC measurements, I examine how cross-rank collective timing skew relates to traffic bursts and gaps.</p>
+    <p>This work lays the foundation for understanding what network traffic can reveal about application execution and how such information can inform future routing and scheduling decisions.</p>
   </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span>© <span class="year">2026</span> Kangyoon Lee</span><span class="footer-note">Research direction · Updated as my work evolves</span></div></footer>
