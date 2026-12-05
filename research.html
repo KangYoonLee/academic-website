@@ -10,40 +10,47 @@
   gtag('config', 'G-PEPSNPEDSP');
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research direction and long-term goals of Kangyoon Lee, focused on distributed AI systems and communication optimization.">
+<meta name="description" content="Research philosophy and agenda of Kangyoon Lee: network measurement and control, cross-layer characterization, and execution-aware routing and scheduling for distributed AI training.">
 <title>Research — Kangyoon Lee</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "353c8e3401ea4c44af5de98a97d9bbe5"}'></script><!-- End Cloudflare Web Analytics --></head>
 <body>
 <header class="site-header"><div class="wrap header-inner"><button class="mobile-menu" aria-controls="main-nav" aria-expanded="false">Menu ☰</button><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="index.html">About</a><a class="active" aria-current="page" href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="blog.html">Blog</a><button class="theme-toggle" aria-label="Switch color theme"></button></nav></div></header>
 <main class="wrap research-page">
-  <div class="page-hero"><h1>Research Statement</h1><p>From the problem I want to solve to the measurements informing my next research steps.</p></div>
-  <figure class="research-collectives-figure" style="margin:22px 0 28px;max-width:100%;">
-    <img src="assets/Collective_Communication.png" width="1754" height="897" alt="Eight GPU collective communication primitives—Broadcast, Scatter, Gather, AllGather, Reduce, AllReduce, All-to-All, and ReduceScatter—shown with before-and-after GPU data layouts." loading="eager" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;background:#fff;">
-    <figcaption style="margin-top:7px;text-align:right;font-size:0.72rem;line-height:1.55;color:var(--muted);">You can simulate these collectives on <a href="https://kangyoonlee.github.io/ai-dcn-collectives/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">CollectiveScope</a>, which I made!</figcaption>
-  </figure>
+  <div class="page-hero"><span class="kicker">Research Statement</span><h1>From Network Observations to Better Control</h1><p>Understanding systems, identifying useful information, and turning measurements into effective network control.</p></div>
+  <section class="research-statement-block" aria-labelledby="philosophy-title">
+    <h2 id="philosophy-title">01 · Research Philosophy</h2>
+    <p class="statement-line">What does the network need to know to make better control decisions?</p>
+    <p>I approach network control by first asking what information a decision requires. I then study the systems that generate observable network behavior to understand how that information can be obtained, and how it can improve control decisions.</p>
+  </section>
   <section class="research-statement-block" aria-labelledby="vision-title">
-    <h2 id="vision-title">Vision</h2>
-    <p class="statement-line">Enable AI researchers to explore and validate more ideas with the same computing resources and time.</p>
-    <p>I aim to achieve this by reducing computation stalls caused by GPU communication in distributed training, ultimately shortening end-to-end training time.</p>
+    <h2 id="vision-title">02 · Research Vision</h2>
+    <p class="statement-line">Accelerating AI research through better network control.</p>
+    <p>My current focus is distributed AI training. By designing routing and scheduling mechanisms that reduce end-to-end training time, I aim to help AI researchers explore and validate more ideas with the same computing resources and time.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="problem-title">
-    <h2 id="problem-title">Problem</h2>
-    <p class="statement-line">Faster communication does not necessarily mean faster training.</p>
-    <p>Some communication delays can be hidden by independent computation, while others directly stall subsequent operations. In MoE training, for example, All-to-All exchanges can stall subsequent computation, whereas gradient synchronization can overlap with the backward pass.</p>
-    <p>When multiple transfers compete for limited network resources, accelerating one may come at the expense of another that matters more to training progress. Yet observable network traffic does not explicitly reveal the role each transfer plays in application execution.</p>
+    <h2 id="problem-title">03 · Research Problem</h2>
+    <p class="statement-line">Bridging the gap between application execution and network traffic.</p>
+    <p>Faster communication does not necessarily mean faster training: some delays can be hidden by independent computation, while others stall dependent operations. Effective routing and scheduling therefore require information about how communication affects training progress, alongside network state.</p>
+    <p>Collective libraries, transport protocols, and NICs transform logical communication operations into observable traffic. Even when execution information is available at the application level, it must be connected to the actual transfers the network can control. This mapping is not always readily observable.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="mission-title">
-    <h2 id="mission-title">Research Question &amp; Mission</h2>
-    <p class="statement-line">What does the network need to know about application execution to make better routing and scheduling decisions?</p>
-    <p>I view network traffic as a window into application execution. I seek to identify which application-level information matters for network control and how much of it can be inferred from observable traffic. By combining this information with network state, I aim to design routing and scheduling systems that accelerate training, not just communication.</p>
+    <h2 id="mission-title">04 · Research Agenda</h2>
+    <p class="statement-line">Understand → Identify &amp; Acquire → Control</p>
+    <p><strong>Understand.</strong> How do application execution and the communication stack shape network traffic?</p>
+    <p><strong>Identify &amp; Acquire.</strong> Which execution information is useful for network control? What can be inferred from traffic, and what additional information is needed when observations alone are insufficient?</p>
+    <p><strong>Control.</strong> How can this information be combined with network state to select paths, prioritize transfers, and allocate bandwidth to reduce end-to-end training time?</p>
   </section>
   <section class="research-statement-block" aria-labelledby="focus-title">
-    <h2 id="focus-title">Current Research Focus</h2>
-    <p class="statement-line">Understanding how application execution manifests in network traffic.</p>
-    <p>As a first step, I investigate how MoE execution shapes observable network traffic. By aligning DeepSpeed operation traces with NIC measurements, I examine how cross-rank collective timing skew relates to traffic bursts and gaps.</p>
-    <p>This work lays the foundation for understanding what network traffic can reveal about application execution and how such information can inform future routing and scheduling decisions.</p>
+    <h2 id="focus-title">05 · Current Research</h2>
+    <p class="statement-line">Tracing the Origins of Network Traffic in Distributed MoE Training</p>
+    <p>I built a cross-layer measurement pipeline aligning DeepSpeed execution events, NIC counters, and host-side TCP traces. In CPU-based Gloo/TCP experiments, I characterized rank-level collective timing and peer-specific traffic patterns, including TCP activity before and after late rank arrival.</p>
+    <p>I am investigating whether differences in rank readiness contribute to temporal traffic concentration. Understanding these mechanisms is a first step toward determining what execution information network observations can reveal and how it can support future control. <a href="projects.html#gpu-bursts">View project ↗</a></p>
   </section>
+  <figure class="research-collectives-figure" style="margin:22px 0 28px;max-width:100%;">
+    <img src="assets/Collective_Communication.png" width="1754" height="897" alt="Eight GPU collective communication primitives—Broadcast, Scatter, Gather, AllGather, Reduce, AllReduce, All-to-All, and ReduceScatter—shown with before-and-after GPU data layouts." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;background:#fff;">
+    <figcaption style="margin-top:7px;text-align:right;font-size:0.72rem;line-height:1.55;color:var(--muted);">You can simulate these collectives on <a href="https://kangyoonlee.github.io/ai-dcn-collectives/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">CollectiveScope</a>, which I made!</figcaption>
+  </figure>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span>© <span class="year">2026</span> Kangyoon Lee</span><span class="footer-note">Research direction · Updated as my work evolves</span></div></footer>
 </body></html>
