@@ -64,7 +64,7 @@
   {
     "date": "Feb 2025",
     "title": "Graduated from Hankuk University of Foreign Studies",
-    "desc": "I graduated <em>summa cum laude</em> from Hankuk University of Foreign Studies (HUFS) with a B.Eng. in Information and Communications Engineering (<strong>GPA 4.34/4.50, top 1.8%</strong>)! The late nights and challenges taught me persistence, and now I'm excited to take my next step into research."
+    "desc": "I graduated <em>summa cum laude</em> from Hankuk University of Foreign Studies (HUFS) with a B.Eng. in Information and Communications Engineering (<strong>GPA 4.34/4.50, class rank: 2/30</strong>)! The late nights and challenges taught me persistence, and now I'm excited to take my next step into research."
   },
   {
     "date": "Dec 2023",
