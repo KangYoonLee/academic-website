@@ -10,37 +10,45 @@
   gtag('config', 'G-PEPSNPEDSP');
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research philosophy and agenda of Kangyoon Lee: cross-layer network measurement and information-driven routing and scheduling in AI datacenter networks.">
+<meta name="description" content="Kangyoon Lee studies how cross-layer measurements can guide adaptive routing and scheduling to reduce end-to-end training time in AI datacenters.">
 <title>Research — Kangyoon Lee</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "353c8e3401ea4c44af5de98a97d9bbe5"}'></script><!-- End Cloudflare Web Analytics --></head>
 <body>
 <header class="site-header"><div class="wrap header-inner"><button class="mobile-menu" aria-controls="main-nav" aria-expanded="false">Menu ☰</button><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="index.html">About</a><a class="active" aria-current="page" href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="blog.html">Blog</a><button class="theme-toggle" aria-label="Switch color theme"></button></nav></div></header>
 <main class="wrap research-page">
-  <div class="page-hero"><h1>Research Statement</h1><p>Understanding how network traffic is formed and what information can enable better network control.</p></div>
+  <div class="page-hero"><h1>Research Statement</h1><p>How can networks use information about application execution to accelerate distributed AI training?</p></div>
   <section class="research-statement-block" aria-labelledby="vision-title">
     <h2 id="vision-title">Vision</h2>
-    <p class="statement-line">I want to enable AI researchers to explore and validate more ideas with the same computing resources and time.</p>
-    <p>My current goal is to reduce end-to-end training time in distributed AI training through better network routing and scheduling.</p>
+    <p class="statement-line">I want to help AI researchers explore and validate more ideas without deploying more GPUs.</p>
+    <p>My goal is to reduce the end-to-end training time of individual jobs through adaptive routing and scheduling in AI datacenter networks.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="problem-title">
     <h2 id="problem-title">Problem</h2>
     <p class="statement-line">Faster communication does not necessarily mean faster training.</p>
     <p>Some communication delays can be hidden by independent computation, while others delay the start of subsequent operations. When transfers compete for limited network resources, accelerating one may come at the expense of another that matters more to training progress.</p>
-    <p>Effective network control can therefore benefit from application execution context alongside network state. Yet an application's communication requirements do not uniquely determine the traffic observed in the network. Actual traffic emerges from interactions among application execution, collective algorithms, transport mechanisms, and network conditions. Even when application-level information is available, connecting it to the traffic that the network can control is not straightforward.</p>
+    <p>Even when we know that a collective operation is holding up computation, which transfers within it should we prioritize? A single collective can involve many transfers across peers and channels. Application timing, collective algorithms, transport protocols, and network conditions all shape when those transfers occur and how quickly they finish.</p>
   </section>
   <section class="research-statement-block" aria-labelledby="mission-title">
-    <h2 id="mission-title">Research Question &amp; Mission</h2>
-    <p class="statement-line">What information is useful for effective network control, and how can we obtain it?</p>
-    <p>Network traffic is shaped by cross-layer interactions—from the application through the communication stack to the network. Understanding these interactions may help identify useful information that is not immediately apparent from any single layer and reveal how it can be obtained.</p>
-    <p>I study how system behavior shapes network traffic, what information can support better control decisions, and how to acquire that information through direct measurements or inference. In distributed AI training, application execution context is one promising source of information. My focus is to connect control-relevant information to actual traffic and combine it with network state to design information-driven routing and scheduling mechanisms.</p>
+    <h2 id="mission-title">Research Questions</h2>
+    <p class="statement-line">What information does the network need to make better control decisions, and how can we obtain and use it?</p>
+    <p><strong>1. Identifying critical transfers.</strong> Which individual transfers, if accelerated, would allow subsequent computation to start sooner and reduce overall training time?</p>
+    <p><strong>2. Acquiring information.</strong> What can we reliably infer about application execution from network measurements? What information must we obtain directly from the application or communication stack?</p>
+    <p><strong>3. Designing network control.</strong> How can we combine execution information with network state and topology to choose routes and schedule competing transfers as conditions change?</p>
   </section>
   <section class="research-statement-block" aria-labelledby="focus-title">
     <h2 id="focus-title">Current Research Focus</h2>
-    <p class="statement-line">Tracing the origins of network traffic in distributed MoE training.</p>
-    <p>At Johns Hopkins University, I study how application execution relates to the traffic observed during MoE training. I built a cross-layer measurement pipeline that aligns DeepSpeed execution events, NIC counters, and host-side TCP traces. In a four-node CPU-based Gloo/TCP environment, I examined recurring differences in rank-level collective entry timing and investigated peer-specific traffic around late rank arrivals.</p>
-    <p>In selected cases, substantial payload activity toward a late-entering rank was observed around or after its collective entry, while traffic among earlier ranks was already visible. These observations motivate further study of how rank readiness and communication stack behavior jointly shape traffic. The underlying mechanisms and causal effects remain open questions.</p>
-    <p>More broadly, I am interested in how cross-layer understanding can reveal information useful for network control. I aim to apply this perspective to routing and scheduling in GPU-based distributed training systems.</p>
+    <p class="statement-line">Tracing the origins of network traffic in distributed mixture-of-experts (MoE) training.</p>
+    <p>At Johns Hopkins University, I built a cross-layer measurement pipeline that aligns DeepSpeed execution events, network interface counters, and host-side TCP traces. I studied how ranks exchange tokens through All-to-All communication on a four-node CPU testbed running Gloo over TCP.</p>
+    <p>Across 600 forward All-to-All collectives, I repeatedly observed ranks entering the same collective at widely different times but finishing much closer together. In some cases, early ranks were already exchanging data before the last rank entered. I saw large TCP payload records for transfers to that rank around or after its entry.</p>
+    <p>These observations suggest that differences in rank readiness may help explain traffic timing alongside collective type and data volume. I am investigating how rank readiness and the communication stack interact. Whether changing a rank’s entry time causes traffic to concentrate remains an open question.</p>
+    <p><a href="projects.html#gpu-bursts">Explore the MoE measurement project →</a></p>
+  </section>
+  <section class="research-statement-block" aria-labelledby="future-title">
+    <h2 id="future-title">Future Research</h2>
+    <p class="statement-line">From cross-layer measurements to adaptive network control.</p>
+    <p>I plan to extend my measurement framework to GPU-based training and test whether the timing patterns I observed on CPUs persist. By varying the delay of individual transfers in controlled experiments, I aim to trace how those delays affect communication across peers and channels, collective completion, and the start of subsequent computation.</p>
+    <p>I will compare two ways to obtain execution information for network control. One is to collect it directly from the application or communication stack. The other is to infer it from network measurements. I plan to evaluate the cost and reliability of each approach at different measurement granularities, then test how well information-driven routing and scheduling reduce training time across workloads and network conditions.</p>
     <p><a href="projects.html">Explore my research projects →</a></p>
   </section>
   <figure class="research-collectives-figure" style="margin:22px 0 28px;max-width:100%;">

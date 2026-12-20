@@ -64,12 +64,12 @@
   {
     "date": "Feb 2025",
     "title": "Graduated from Hankuk University of Foreign Studies",
-    "desc": "I graduated <em>summa cum laude</em> from Hankuk University of Foreign Studies (HUFS) with a B.Eng. in Information and Communications Engineering (<strong>GPA 4.34/4.50, class rank: 2/30</strong>)! The late nights and challenges taught me persistence, and now I'm excited to take my next step into research."
+    "desc": "I graduated from Hankuk University of Foreign Studies (HUFS) with a B.Eng. in Information and Communications Engineering (<strong>GPA 4.34/4.50, class rank: 2/30</strong>)! The late nights and challenges taught me persistence, and now I'm excited to take my next step into research."
   },
   {
     "date": "Dec 2023",
     "title": "Received the Best Paper Award at NCAEIC 2023",
-    "desc": "Our paper on privacy-preserving synthetic transportation data, conducted with the <a href=\"https://main.kotsa.or.kr/eng/engMain.do\" target=\"_blank\" rel=\"noopener noreferrer\">Korea Transportation Safety Authority (KOTSA)</a>, received the <strong>Best Paper Award (1/95)</strong> at NCAEIC 2023! We compared GAN, CTGAN, and VAE, with CTGAN performing best overall. I'm grateful to Dr. Sejong Oh, Dr. Illchul Doo, and my teammates Jihwan Baik and Hanbin Ryou for this memorable first award!"
+    "desc": "Our paper on privacy-preserving synthetic transportation data, conducted with the <a href=\"https://main.kotsa.or.kr/eng/engMain.do\" target=\"_blank\" rel=\"noopener noreferrer\">Korea Transportation Safety Authority (KOTSA)</a>, received the <strong>Best Paper Award (top 3 of 95 teams)</strong> at NCAEIC 2023! We compared GAN, CTGAN, and VAE, with CTGAN performing best overall. I'm grateful to Dr. Sejong Oh, Dr. Illchul Doo, and my teammates Jihwan Baik and Hanbin Ryou for this memorable first award!"
   }
 ];
     document.querySelectorAll('[data-news-list]').forEach(el=>{
